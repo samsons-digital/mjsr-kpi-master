@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MJSR KPI Master - Samsons Group</title>
+<style>
+:root {
+  --navy: #1B2C4D;
+  --navy-2: #263b63;
+  --gold: #B8922E;
+  --gold-pale: #f8f1e0;
+  --bg: #f4f5f7;
+  --white: #ffffff;
+  --border: #e1e4ea;
+  --text: #1f2633;
+  --muted: #6b7385;
+  --red: #b42318;
+  --red-pale: #fdecea;
+  --a-bg: #fff6e6; --a-text: #7a4a10; --a-border: #ebc98a;
+  --b-bg: #eaf5ec; --b-text: #2a5a2a; --b-border: #9fcca6;
+  --c-bg: #f1f3f6; --c-text: #3d4f5c; --c-border: #cdd5e0;
+  --dw-bg: #f4eefa; --dw-text: #5a3a7a; --dw-border: #cdb8e3;
+  --radius: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, Helvetica, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; min-height: 100vh; }
+button { font-family: inherit; }
+
+
+/* HEADER */
+#app { }
+.header { background: var(--navy); color: #fff; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; border-bottom: 4px solid var(--gold); }
+.brand-org { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #c9d1e3; }
+.brand-title { font-size: 20px; font-weight: bold; margin-top: 3px; }
+.header-right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.search { padding: 10px 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.1); color: #fff; font-size: 13px; width: 260px; outline: none; font-family: inherit; }
+.search::placeholder { color: #c9d1e3; }
+.btn { border: none; border-radius: 10px; padding: 10px 14px; font-size: 12px; font-weight: bold; cursor: pointer; }
+.btn-gold { background: var(--gold); color: #fff; }
+.btn-line { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+
+.banner { display: none; margin: 14px 24px 0; padding: 12px 16px; border-radius: 10px; background: var(--red-pale); color: var(--red); border: 1px solid #f4c7c3; font-weight: bold; font-size: 13px; }
+
+/* STATS */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; padding: 18px 24px 6px; }
+.stat { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.stat-val { font-size: 24px; font-weight: bold; color: var(--navy); }
+.stat-lbl { font-size: 10px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-top: 4px; font-weight: bold; }
+.stat.gold .stat-val { color: var(--gold); }
+
+/* FILTERS */
+.filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 12px 24px; }
+.filter-lbl { font-size: 11px; font-weight: bold; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; margin-right: 4px; }
+.pill { padding: 8px 14px; border-radius: 20px; border: 1.5px solid var(--border); background: #fff; color: var(--muted); font-size: 12px; font-weight: bold; cursor: pointer; }
+.pill.on-a { background: var(--a-bg); color: var(--a-text); border-color: var(--a-border); }
+.pill.on-b { background: var(--b-bg); color: var(--b-text); border-color: var(--b-border); }
+.pill.on-c { background: var(--c-bg); color: var(--c-text); border-color: var(--c-border); }
+.pill.on-dw { background: var(--dw-bg); color: var(--dw-text); border-color: var(--dw-border); }
+
+/* LAYOUT */
+.layout { display: grid; grid-template-columns: 280px 1fr; gap: 18px; padding: 6px 24px 24px; align-items: start; }
+.sidebar { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
+.side-head { padding: 12px 16px; font-size: 11px; font-weight: bold; letter-spacing: .07em; text-transform: uppercase; color: #fff; background: var(--navy); }
+.dept { padding: 12px 16px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.dept:hover { background: #f9fafb; }
+.dept.active { background: var(--gold-pale); border-left: 4px solid var(--gold); padding-left: 12px; }
+.dept-name { font-weight: bold; font-size: 13px; color: var(--navy); }
+.dept-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 5px; gap: 6px; }
+.dept-count { font-size: 11px; color: var(--muted); }
+.minis { display: flex; gap: 4px; flex-wrap: wrap; }
+.mini { font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 6px; border: 1px solid; }
+.mini-a { background: var(--a-bg); color: var(--a-text); border-color: var(--a-border); }
+.mini-b { background: var(--b-bg); color: var(--b-text); border-color: var(--b-border); }
+.mini-c { background: var(--c-bg); color: var(--c-text); border-color: var(--c-border); }
+.mini-dw { background: var(--dw-bg); color: var(--dw-text); border-color: var(--dw-border); }
+.dept-select { display: none; width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 14px; font-family: inherit; background: #fff; margin-bottom: 12px; }
+
+/* CONTENT */
+.dept-header { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px; }
+.dept-header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.dept-title { font-size: 20px; font-weight: bold; color: var(--navy); }
+.dept-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.dept-stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.dstat { border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; min-width: 80px; }
+.dstat-val { font-size: 18px; font-weight: bold; }
+.dstat-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: bold; }
+
+.card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 10px; overflow: hidden; }
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; cursor: pointer; flex-wrap: wrap; }
+.card-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; flex-shrink: 0; border: 1px solid; }
+.av-a { background: var(--a-bg); color: var(--a-text); border-color: var(--a-border); }
+.av-b { background: var(--b-bg); color: var(--b-text); border-color: var(--b-border); }
+.av-c { background: var(--c-bg); color: var(--c-text); border-color: var(--c-border); }
+.av-dw { background: var(--dw-bg); color: var(--dw-text); border-color: var(--dw-border); }
+.staff-name { font-weight: bold; color: var(--navy); }
+.staff-role { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.card-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.kpi-sum { font-size: 11px; color: var(--muted); }
+.tier { font-size: 10px; font-weight: bold; padding: 4px 9px; border-radius: 8px; border: 1px solid; text-transform: uppercase; letter-spacing: .05em; }
+.chev { color: var(--muted); transition: transform .2s; font-size: 12px; }
+.chev.open { transform: rotate(180deg); }
+.card-body { display: none; border-top: 1px solid var(--border); }
+.card-body.open { display: block; }
+.kpi-table { width: 100%; border-collapse: collapse; }
+.kpi-table th { text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 10px 14px; background: #f9fafb; border-bottom: 1px solid var(--border); }
+.kpi-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: top; }
+.kpi-table td.num { color: var(--gold); font-weight: bold; width: 36px; }
+.kpi-table td.name { font-weight: bold; color: var(--navy); }
+.kpi-table td.freq { white-space: nowrap; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; background: #f9fafb; flex-wrap: wrap; }
+.card-foot span { font-size: 11px; color: var(--muted); }
+.empty { background: var(--white); border: 1px dashed var(--border); border-radius: var(--radius); padding: 40px; text-align: center; color: var(--muted); }
+
+.footer { text-align: center; padding: 18px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); background: var(--white); }
+.footer b { color: var(--navy); }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .dept-select { display: block; }
+}
+@media (max-width: 640px) {
+  .header, .stats, .filters, .layout { padding-left: 14px; padding-right: 14px; }
+  .search { width: 100%; }
+  .header-right { width: 100%; }
+  .kpi-table thead { display: none; }
+  .kpi-table tr { display: block; border-bottom: 1px solid var(--border); padding: 8px 0; }
+  .kpi-table td { display: block; border: none; padding: 3px 14px; }
+  .kpi-table td.num { display: none; }
+  .kpi-table td[data-l]::before { content: attr(data-l) ": "; color: var(--muted); font-size: 11px; font-weight: bold; }
+}
+@media print {
+  .header, .stats, .filters, .sidebar, .dept-select, .btn, .footer, .banner { display: none !important; }
+  .layout { display: block; padding: 0; }
+  body { background: #fff; }
+  .card { break-inside: avoid; }
+  body.print-one .card:not(.printing) { display: none; }
+  body.print-one .dept-header { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div class="header">
+    <div>
+      <div class="brand-org">Samsons Group &middot; MJSR</div>
+      <div class="brand-title">KPI Master Directory</div>
+    </div>
+    <div class="header-right">
+      <input class="search" id="search" type="search" placeholder="Search staff, role, department..." autocomplete="off">
+      <button class="btn btn-gold" id="btn-refresh">Refresh</button>
+    </div>
+  </div>
+  <div class="banner" id="banner"></div>
+  <div class="stats" id="stats"></div>
+  <div class="filters" id="filters">
+    <span class="filter-lbl">Filter</span>
+    <button class="pill" data-f="A">Tier A, Senior</button>
+    <button class="pill" data-f="B">Tier B, Mid Management</button>
+    <button class="pill" data-f="C">Tier C, Operational</button>
+    <button class="pill" data-f="DW">Daily Wage</button>
+    <button class="pill" data-f="CLEAR">Clear filters</button>
+  </div>
+  <div class="layout">
+    <div class="sidebar">
+      <div class="side-head">Departments</div>
+      <div id="dept-list"></div>
+    </div>
+    <div>
+      <select class="dept-select" id="dept-select"></select>
+      <div id="content"></div>
+    </div>
+  </div>
+  <div class="footer"><b>MJSR KPI Master v2.0</b> &nbsp;&middot;&nbsp; Samsons Group of Companies &nbsp;&middot;&nbsp; <span id="updated"></span></div>
+</div>
+
+<script src="/mjsr-staff-login/signin.js"></script>
+<script>
+var GAS_URL = 'https://script.google.com/macros/s/AKfycbzhSowZjktS_bHoL33XtdkefDndzO28g7Y9o3UW4e0KDcmX3L6_mOh9s_oHkUGXjgNjEA/exec';
+
+var STAFF = [];
+var KPIS = {};
+var activeDept = null;
+var tierFilter = null;
+var dwFilter = false;
+var openCards = {};
+
+/* ---------- helpers ---------- */
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+async function callGas(body) {
+  var waits = [0, 1500, 3000], lastErr = null;
+  for (var i = 0; i < waits.length; i++) {
+    if (waits[i]) await sleep(waits[i]);
+    try { return await Staff.post(GAS_URL, body); } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error('No response');
+}
+
+async function refreshData() {
+  banner('');
+  try {
+    var r = await callGas({ action: 'load' });
+    if (r.ok) { loadData(r); render(); }
+    else banner(r.error || 'Could not load the data.');
+  } catch (e) {
+    banner(STAFF.length ? 'Could not reach the server. The data shown is from the last successful load.' : 'No connection. Please check your internet and press Refresh.');
+  }
+}
+async function start() {
+  if (!window.Staff) { banner('The sign-in did not load. Please refresh the page.'); return; }
+  await Staff.ready('mjsr-kpi-master');
+  document.getElementById('content').innerHTML = '<div class="empty">Loading...</div>';
+  refreshData();
+}
+function loadData(r) {
+  STAFF = r.staff || [];
+  KPIS = r.kpis || {};
+  document.getElementById('updated').textContent = r.updated ? 'Data loaded ' + r.updated + ' PKT' : '';
+}
+function banner(t) {
+  var b = document.getElementById('banner');
+  b.textContent = t || '';
+  b.style.display = t ? 'block' : 'none';
+}
+
+/* ---------- data views ---------- */
+function getKPIs(role) { return KPIS[role] || KPIS.DEFAULT || []; }
+function initials(n) { return n.split(' ').filter(Boolean).slice(0, 2).map(function (w) { return w[0].toUpperCase(); }).join(''); }
+function tierKey(s) { return s.dw ? 'dw' : (s.tier === 'A' ? 'a' : s.tier === 'B' ? 'b' : 'c'); }
+function tierLabel(s) { return s.dw ? 'Daily Wage' : 'Tier ' + s.tier; }
+function query() { return document.getElementById('search').value.toLowerCase().trim(); }
+function passes(s, withDept) {
+  var q = query();
+  if (tierFilter && s.tier !== tierFilter) return false;
+  if (dwFilter && !s.dw) return false;
+  if (q && s.name.toLowerCase().indexOf(q) < 0 && s.role.toLowerCase().indexOf(q) < 0 && (!withDept || s.dept.toLowerCase().indexOf(q) < 0)) return false;
+  return true;
+}
+function groupDepts() {
+  var m = {}, order = [];
+  STAFF.forEach(function (s) { if (!m[s.dept]) { m[s.dept] = []; order.push(s.dept); } m[s.dept].push(s); });
+  return { map: m, order: order };
+}
+function counts(list) {
+  return {
+    a: list.filter(function (s) { return s.tier === 'A' && !s.dw; }).length,
+    b: list.filter(function (s) { return s.tier === 'B' && !s.dw; }).length,
+    c: list.filter(function (s) { return s.tier === 'C' && !s.dw; }).length,
+    dw: list.filter(function (s) { return s.dw; }).length
+  };
+}
+
+function render() {
+  var g = groupDepts();
+  if (!activeDept || !g.map[activeDept]) activeDept = g.order[0] || null;
+  var inScope = STAFF.filter(function (s) { return passes(s, true); });
+  var c = counts(inScope);
+  var totalKpis = STAFF.reduce(function (a, s) { return a + getKPIs(s.role).length; }, 0);
+
+  document.getElementById('stats').innerHTML =
+    stat(inScope.length, 'Staff in scope') + stat(g.order.length, 'Departments') +
+    stat(c.a, 'Tier A', 'gold') + stat(c.b, 'Tier B') + stat(c.c, 'Tier C') + stat(c.dw, 'Daily Wage') + stat(totalKpis, 'KPIs assigned');
+
+  document.querySelectorAll('#filters .pill').forEach(function (p) {
+    var f = p.dataset.f;
+    var on = (f === 'DW' && dwFilter) || (f === tierFilter);
+    p.className = 'pill' + (on ? ' on-' + f.toLowerCase() : '');
+  });
+
+  document.getElementById('dept-list').innerHTML = g.order.map(function (d, i) {
+    var m = g.map[d], k = counts(m);
+    return '<div class="dept' + (d === activeDept ? ' active' : '') + '" data-i="' + i + '">' +
+      '<div class="dept-name">' + esc(d) + '</div><div class="dept-meta"><span class="dept-count">' + m.length + ' staff</span><div class="minis">' +
+      (k.a ? '<span class="mini mini-a">A:' + k.a + '</span>' : '') + (k.b ? '<span class="mini mini-b">B:' + k.b + '</span>' : '') +
+      (k.c ? '<span class="mini mini-c">C:' + k.c + '</span>' : '') + (k.dw ? '<span class="mini mini-dw">DW:' + k.dw + '</span>' : '') +
+      '</div></div></div>';
+  }).join('');
+  document.getElementById('dept-select').innerHTML = g.order.map(function (d, i) {
+    return '<option value="' + i + '"' + (d === activeDept ? ' selected' : '') + '>' + esc(d) + ' (' + g.map[d].length + ')</option>';
+  }).join('');
+
+  var content = document.getElementById('content');
+  if (!activeDept) { content.innerHTML = '<div class="empty">No staff records found in the KPI Master DB.</div>'; return; }
+
+  var all = g.map[activeDept];
+  var members = all.filter(function (s) { return passes(s, false); });
+  var k = counts(all);
+  var deptKpis = all.reduce(function (a, s) { return a + getKPIs(s.role).length; }, 0);
+  var note = members.length < all.length ? ' (showing ' + members.length + ' of ' + all.length + ' with the active filter)' : '';
+
+  var html = '<div class="dept-header"><div class="dept-header-top"><div><div class="dept-title">' + esc(activeDept) + '</div>' +
+    '<div class="dept-sub">' + all.length + ' staff' + note + '. Tap a card to see the KPI detail.</div></div>' +
+    '<button class="btn btn-line" id="btn-print-dept">Print department</button></div><div class="dept-stats">' +
+    (k.a ? dstat(k.a, 'Tier A', 'var(--a-text)') : '') + (k.b ? dstat(k.b, 'Tier B', 'var(--b-text)') : '') +
+    (k.c ? dstat(k.c, 'Tier C', 'var(--c-text)') : '') + (k.dw ? dstat(k.dw, 'Daily Wage', 'var(--dw-text)') : '') +
+    dstat(deptKpis, 'Total KPIs', 'var(--gold)') + '</div></div>';
+
+  if (!members.length) html += '<div class="empty">No staff in this department match the filter.</div>';
+  members.forEach(function (s) {
+    var id = 'c' + STAFF.indexOf(s);
+    var kp = getKPIs(s.role);
+    var freq = kp.map(function (x) { return x.f; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(' / ');
+    var open = !!openCards[id];
+    var tk = tierKey(s);
+    html += '<div class="card" id="' + id + '"><div class="card-head" data-card="' + id + '">' +
+      '<div class="card-left"><div class="avatar av-' + tk + '">' + esc(initials(s.name)) + '</div><div>' +
+      '<div class="staff-name">' + esc(s.name) + '</div><div class="staff-role">' + esc(s.role) + '</div></div></div>' +
+      '<div class="card-right"><span class="kpi-sum">' + kp.length + ' KPIs &middot; ' + esc(freq) + '</span>' +
+      '<span class="tier av-' + tk + '">' + tierLabel(s) + '</span><span class="chev' + (open ? ' open' : '') + '">&#9660;</span></div></div>' +
+      '<div class="card-body' + (open ? ' open' : '') + '"><table class="kpi-table"><thead><tr><th>#</th><th>KPI</th><th>Target</th><th>Evidence source</th><th>Frequency</th></tr></thead><tbody>' +
+      kp.map(function (x, i) {
+        return '<tr><td class="num">' + (i + 1) + '</td><td class="name">' + esc(x.n) + '</td><td data-l="Target">' + esc(x.t) +
+          '</td><td data-l="Evidence">' + esc(x.s) + '</td><td class="freq" data-l="Frequency">' + esc(x.f) + '</td></tr>';
+      }).join('') +
+      '</tbody></table><div class="card-foot"><span>Scoring and evidence upload follow once KPI definitions are finalised.</span>' +
+      '<button class="btn btn-line" data-print="' + id + '">Print KPI card</button></div></div></div>';
+  });
+  content.innerHTML = html;
+}
+function stat(v, l, cls) { return '<div class="stat' + (cls ? ' ' + cls : '') + '"><div class="stat-val">' + v + '</div><div class="stat-lbl">' + l + '</div></div>'; }
+function dstat(v, l, col) { return '<div class="dstat"><div class="dstat-val" style="color:' + col + '">' + v + '</div><div class="dstat-lbl">' + l + '</div></div>'; }
+
+function toggleCard(id) {
+  openCards[id] = !openCards[id];
+  var card = document.getElementById(id);
+  card.querySelector('.card-body').classList.toggle('open', openCards[id]);
+  card.querySelector('.chev').classList.toggle('open', openCards[id]);
+}
+function printCard(id) {
+  var card = document.getElementById(id);
+  var body = card.querySelector('.card-body');
+  var was = body.classList.contains('open');
+  body.classList.add('open');
+  card.classList.add('printing');
+  document.body.classList.add('print-one');
+  window.print();
+  document.body.classList.remove('print-one');
+  card.classList.remove('printing');
+  if (!was) body.classList.remove('open');
+}
+function setDeptIndex(i) {
+  var g = groupDepts();
+  activeDept = g.order[i];
+  openCards = {};
+  render();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- events ---------- */
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('btn-refresh').addEventListener('click', refreshData);
+document.getElementById('filters').addEventListener('click', function (e) {
+  var p = e.target.closest('.pill'); if (!p) return;
+  var f = p.dataset.f;
+  if (f === 'CLEAR') { tierFilter = null; dwFilter = false; document.getElementById('search').value = ''; }
+  else if (f === 'DW') dwFilter = !dwFilter;
+  else tierFilter = tierFilter === f ? null : f;
+  render();
+});
+document.getElementById('dept-list').addEventListener('click', function (e) {
+  var d = e.target.closest('.dept'); if (d) setDeptIndex(Number(d.dataset.i));
+});
+document.getElementById('dept-select').addEventListener('change', function () { setDeptIndex(Number(this.value)); });
+document.getElementById('content').addEventListener('click', function (e) {
+  var pr = e.target.closest('[data-print]');
+  if (pr) { printCard(pr.dataset.print); return; }
+  if (e.target.closest('#btn-print-dept')) { window.print(); return; }
+  var h = e.target.closest('[data-card]');
+  if (h) toggleCard(h.dataset.card);
+});
+
+start();
+</script>
+</body>
+</html>
